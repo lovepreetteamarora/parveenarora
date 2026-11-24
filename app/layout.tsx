@@ -105,14 +105,24 @@ const rocGrotesk = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://parveenarora.ca'),
+  applicationName: 'Parveen Arora',
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '16x16 32x32 48x48', type: 'image/x-icon' },
+      { url: '/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
+      { url: '/favicon-192x192.png', sizes: '192x192', type: 'image/png' },
+    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
   title: 'Parveen Arora | #1 Realtor in Brampton | Top Ranked Broker of Record',
   description: 'Parveen Arora is the #1 Ranked Realtor in Brampton and Mississauga, Broker of Record for RE/MAX Optimum Realty. With 20+ years of experience and 5,000+ transactions, Parveen is the top choice for Resale, Platinum Pre-construction access, and Commercial Real Estate in the GTA and New Brunswick.',
   keywords: ['#1 Realtor Brampton', 'Top Real Estate Agent Brampton', 'Parveen Arora Realtor', 'Brampton Homes for Sale', 'Mississauga Real Estate Agent', 'Broker of Record Brampton', 'Best Realtor in Brampton', 'Castlemore Luxury Homes', 'Credit Valley Real Estate', 'Springdale Brampton Homes', 'RE/MAX Optimum Realty', 'Platinum Pre-construction Access Brampton'],
   openGraph: {
     title: 'Parveen Arora | #1 Realtor in Brampton',
     description: 'Expert Real Estate services in Brampton and Mississauga by Parveen Arora, Top Ranked Broker of Record.',
-    url: 'https://parveenarora.com',
-    siteName: 'Parveen Arora Real Estate',
+    url: 'https://parveenarora.ca',
+    siteName: 'Parveen Arora',
     images: [
       {
         url: '/podcast.png',
@@ -131,7 +141,7 @@ export const metadata: Metadata = {
     images: ['/podcast.png'],
   },
   alternates: {
-    canonical: 'https://parveenarora.com',
+    canonical: 'https://parveenarora.ca',
   },
   verification: {
     google: 'P4gyLblFJzZvNfKm_2jOmH_gMgMW68NQxu0IzPvhiMs',
@@ -139,14 +149,22 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const websiteJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': 'https://parveenarora.ca/#website',
+    name: 'Parveen Arora',
+    alternateName: 'Parveen Arora Real Estate',
+    url: 'https://parveenarora.ca/',
+  };
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "RealEstateAgent",
     "name": "Parveen Arora",
-    "image": "https://parveenarora.com/podcast.png",
-    "@id": "https://parveenarora.com",
-    "url": "https://parveenarora.com",
-    "logo": "https://parveenarora.com/blacklogo.png",
+    "image": "https://parveenarora.ca/podcast.png",
+    "@id": "https://parveenarora.ca",
+    "url": "https://parveenarora.ca",
+    "logo": "https://parveenarora.ca/blacklogo.png",
     "telephone": "416-910-8923",
     "priceRange": "$$$",
     "aggregateRating": {
@@ -217,7 +235,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify([websiteJsonLd, jsonLd]) }}
         />
       </head>
       <body suppressHydrationWarning className="font-sans text-slate-900 bg-white antialiased">

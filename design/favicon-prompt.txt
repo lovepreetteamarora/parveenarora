@@ -1,0 +1,8 @@
+Favicon source: public/parveen.png
+Created with: built-in image_gen tool, followed by Sharp resizing and ICO encoding.
+Master export: public/favicon-512x512.png
+Linked exports: public/favicon.ico (16/32/48 px), public/favicon-96x96.png,
+public/favicon-192x192.png, public/apple-touch-icon.png (180 px).
+
+Generation prompt:
+Use case: identity-preserve. Asset type: square photograph favicon for Parveen Arora personal real estate website. Edit target: supplied professional portrait. Create a single square close-up crop of this EXACT photograph on clean white background. Preserve his exact identity, facial features, age, expression, hair, skin texture, suit and red tie, original photographic appearance. Only change framing to a centered face filling the icon: full hair with a little safe margin, both ears and chin visible, small amount of shoulders and collar at bottom. Face should occupy approximately 75 percent of image height. No text, initials, logos, decorations, border, mockup or multiple sizes. No beautification, no stylization, no change to face. Square 1024x1024 image.
