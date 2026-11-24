@@ -91,12 +91,12 @@ export function AchievementBanner() {
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1 }}
-              className="relative w-[300px] md:w-[450px] lg:w-[480px] aspect-[4/5] z-40"
+              className="relative w-[300px] md:w-[450px] lg:w-[480px] aspect-square z-40"
             >
               <div className="absolute inset-0 bg-[#E01A2C]/5 blur-[120px] rounded-full"></div>
               
               <Image 
-                src="/parveen.png" 
+                src="/parveen-hero.webp"
                 alt="Parveen Arora" 
                 fill 
                 sizes="(max-width: 768px) 300px, (max-width: 1024px) 450px, 480px"
@@ -114,7 +114,7 @@ export function AchievementBanner() {
               className="flex flex-col items-center text-center relative z-50 mt-[-30px] md:mt-[-50px]"
             >
               <span className="text-xs font-sans font-bold tracking-[0.5em] text-[#E01A2C] uppercase mb-4">Broker of Record</span>
-              <h1 className="text-6xl md:text-[56px] font-sans font-black text-slate-900 leading-none tracking-tighter drop-shadow-sm whitespace-nowrap">
+              <h1 className="text-[clamp(2rem,9vw,3.75rem)] md:text-[56px] font-sans font-black text-slate-900 leading-none tracking-tighter drop-shadow-sm whitespace-nowrap">
                 Parveen Arora
               </h1>
             </motion.div>
@@ -131,7 +131,7 @@ export function AchievementBanner() {
       </div>
 
       {/* Footer Info & Disclaimer */}
-      <div className="absolute bottom-8 left-8 md:left-20 right-8 md:right-20 z-30 flex flex-col md:flex-row justify-between items-center gap-6 md:gap-0">
+      <div className="relative mx-8 mb-8 md:absolute md:bottom-8 md:left-20 md:right-20 md:mx-0 md:mb-0 z-30 flex flex-col md:flex-row justify-between items-center gap-6 md:gap-0">
         <div className="flex items-center gap-4 opacity-70">
           <span className="w-8 h-px bg-[#E01A2C]"></span>
           <p className="text-[9px] text-slate-500 font-sans font-medium tracking-widest uppercase">

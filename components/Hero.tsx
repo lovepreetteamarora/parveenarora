@@ -7,13 +7,8 @@ import { Mail, Phone, ChevronLeft, ChevronRight } from 'lucide-react';
 const bannerImages = [
   {
     id: 1,
-    src: "/thumbnails/banner-1.png",
+    src: "/parveen-hero.webp",
     alt: "Parveen Arora - #1 Realtor in Brampton with 20+ Years Experience"
-  },
-  {
-    id: 2,
-    src: "/thumbnails/banner-2.jpg",
-    alt: "Parveen Arora - Top Real Estate Broker with 5000+ Transactions"
   }
 ];
 
@@ -55,7 +50,7 @@ export default function Hero() {
               alt={bannerImages[currentIndex].alt}
               fill
               sizes="100vw"
-              className="object-cover md:object-contain object-center bg-slate-50"
+              className="object-contain object-center bg-slate-50"
               priority
               referrerPolicy="no-referrer"
             />

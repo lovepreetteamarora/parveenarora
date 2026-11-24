@@ -21,6 +21,7 @@ interface HeroVideoProps {
   videoSrc: string
   thumbnailSrc: string
   thumbnailAlt?: string
+  thumbnailClassName?: string
   className?: string
   isVertical?: boolean
 }
@@ -73,6 +74,7 @@ export function HeroVideoDialog({
   videoSrc,
   thumbnailSrc,
   thumbnailAlt = "Video thumbnail",
+  thumbnailClassName,
   className,
   isVertical = false,
 }: HeroVideoProps) {
@@ -94,7 +96,8 @@ export function HeroVideoDialog({
           height={1080}
           className={cn(
             "w-full transition-all duration-300 group-hover:brightness-[0.8] ease-out rounded-2xl shadow-2xl border-[8px]",
-            isVertical ? "aspect-[9/16] object-cover border-white/10" : "aspect-video object-cover border-white"
+            isVertical ? "aspect-[9/16] object-cover border-white/10" : "aspect-video object-cover border-white",
+            thumbnailClassName
           )}
         />
         <div className="absolute inset-0 flex items-center justify-center group-hover:scale-100 scale-[0.9] transition-all duration-200 ease-out">

@@ -79,8 +79,9 @@ export default function About() {
               
               <HeroVideoDialog
                 videoSrc="/videos/podcast.mp4"
-                thumbnailSrc="/podcast.png"
-                thumbnailAlt="Among Great Company - Riverview South Oakville"
+                thumbnailSrc="/parveen-hero.webp"
+                thumbnailAlt="Parveen Arora — watch the Riverview South Oakville interview"
+                thumbnailClassName="aspect-square object-contain bg-white"
                 isVertical={true}
                 animationStyle="from-center"
                 className="w-full relative z-10"

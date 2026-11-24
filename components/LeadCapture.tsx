@@ -75,8 +75,8 @@ export default function LeadCapture() {
         >
            <div className="relative w-72 h-72 md:w-80 md:h-80">
               <Image 
-                src="/thumbnails/get-top-dollars.png"
-                alt="Get Top Dollars"
+                src="/parveen-hero.webp"
+                alt="Parveen Arora — home evaluation"
                 fill
                 sizes="(max-width: 768px) 288px, (max-width: 1024px) 320px, 400px"
                 className="object-contain"

@@ -125,9 +125,9 @@ export const metadata: Metadata = {
     siteName: 'Parveen Arora',
     images: [
       {
-        url: '/podcast.png',
-        width: 1200,
-        height: 630,
+        url: '/parveen-hero.webp',
+        width: 1000,
+        height: 1000,
         alt: 'Parveen Arora - #1 Realtor in Brampton',
       },
     ],
@@ -138,7 +138,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Parveen Arora | #1 Realtor in Brampton',
     description: 'Top Ranked Broker of Record with 5000+ successful transactions in Brampton & Mississauga.',
-    images: ['/podcast.png'],
+    images: ['/parveen-hero.webp'],
   },
   alternates: {
     canonical: 'https://parveenarora.ca',
@@ -161,7 +161,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     "@context": "https://schema.org",
     "@type": "RealEstateAgent",
     "name": "Parveen Arora",
-    "image": "https://parveenarora.ca/podcast.png",
+    "image": "https://parveenarora.ca/parveen-hero.webp",
     "@id": "https://parveenarora.ca",
     "url": "https://parveenarora.ca",
     "logo": "https://parveenarora.ca/blacklogo.png",
