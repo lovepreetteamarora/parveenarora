@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Navbar from '@/components/Navbar';
 import About from '@/components/About';
 import Performance from '@/components/Performance';
@@ -31,6 +32,13 @@ import GoogleReviewsLive from '@/components/GoogleReviewsLive';
       <GoogleReviewsLive />
       {/* <LogosSlider /> */}
       <Neighborhoods />
+      <section className="mx-auto max-w-6xl px-6 py-10 text-slate-900">
+        <h2 className="font-serif text-3xl">Looking north of Brampton?</h2>
+        <p className="mt-3">Compare routes, floor plans and release details as you shortlist new communities around Mayfield Road.</p>
+        <Link className="mt-4 inline-block underline" href="/guides/compare-new-homes-brampton-south-caledon">
+          Read the Brampton and South Caledon buyer guide
+        </Link>
+      </section>
       <Testimonials />
       <YouTubeTestimonials />
       <VideoTestimonials />
