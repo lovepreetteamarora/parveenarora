@@ -1,64 +1,50 @@
-import { Mail, Phone, MapPin } from 'lucide-react';
+import { Mail, MapPin, Phone } from 'lucide-react';
 import Image from 'next/image';
+
+const footerLinks = [
+  { name: 'About Parveen', href: '#about' },
+  { name: 'Google reviews', href: '#google-reviews' },
+  { name: 'Featured regions', href: '#neighborhoods' },
+  { name: 'Media', href: '#media' },
+  { name: 'Home evaluation', href: '#evaluation' },
+];
 
 export default function Footer() {
   return (
-    <footer className="bg-slate-50 text-slate-600 py-16 border-t border-slate-200 z-10 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
-          <div className="md:col-span-1">
-            <div className="mb-6 flex flex-col">
-              <div className="relative w-48 h-12 mb-4 opacity-90">
-                <Image 
-                  src="/blacklogo.png" 
-                  alt="Team Arora Logo" 
-                  fill 
-                  sizes="192px"
-                  className="object-contain object-left" 
-                />
-              </div>
-            </div>
-            <p className="text-sm text-slate-600 mb-6 leading-relaxed">
-              Parveen Arora is the #1 Realtor in Brampton and Mississauga, leading a team of experts at RE/MAX Optimum Realty. Independently Owned and Operated Brokerage.
-            </p>
-          </div>
-
+    <footer className="border-t border-[#e4dacf] bg-[#f8f4ed] py-10 text-[#51433b] sm:py-14">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.2fr_0.8fr_1fr] lg:gap-16">
           <div>
-            <h4 className="text-slate-900 font-semibold mb-6 text-sm tracking-wide">Quick Links</h4>
-            <ul className="space-y-4 text-sm text-slate-600">
-              <li><a href="#" className="hover:text-[#E01A2C] transition-colors">Home</a></li>
-              <li><a href="#about" className="hover:text-[#E01A2C] transition-colors">About Parveen</a></li>
-              <li><a href="#neighborhoods" className="hover:text-[#E01A2C] transition-colors">Featured Regions</a></li>
-              <li><a href="#media" className="hover:text-[#E01A2C] transition-colors">Media</a></li>
-            </ul>
+            <Image src="/blacklogo.png" alt="RE/MAX Optimum Realty" width={172} height={64} className="mb-4 h-auto w-36" />
+            <p className="max-w-xs text-sm leading-7">Parveen Arora, Broker of Record. Independently owned and operated brokerage.</p>
           </div>
-
-          <div className="md:col-span-2">
-            <h4 className="text-slate-900 font-semibold mb-6 text-sm tracking-wide">Contact Details</h4>
-            <ul className="space-y-5 text-sm text-slate-600">
-              <li className="flex items-start gap-3">
-                <MapPin className="text-[#E01A2C] w-5 h-5 flex-shrink-0" />
-                <span className="leading-snug">268 Derry Rd W Unit 101, Mississauga, ON L5W 0H6</span>
+          <nav aria-label="Footer navigation">
+            <h2 className="mb-3 text-sm font-bold text-[#221a17]">Explore</h2>
+            <ul className="grid gap-2 text-sm leading-6">
+              {footerLinks.map(({ name, href }) => (
+                <li key={href}><a href={href} className="hover:text-[#7c2233] hover:underline">{name}</a></li>
+              ))}
+            </ul>
+          </nav>
+          <div>
+            <h2 className="mb-3 text-sm font-bold text-[#221a17]">Contact</h2>
+            <ul className="grid gap-3 text-sm leading-6">
+              <li className="flex items-start gap-2.5">
+                <MapPin aria-hidden="true" className="mt-1 size-4 shrink-0 text-[#7c2233]" />
+                <span>268 Derry Rd W, Unit 101<br />Mississauga, ON L5W 0H6</span>
               </li>
-              <li className="flex items-center gap-3">
-                <Phone className="text-[#E01A2C] w-5 h-5 flex-shrink-0" />
-                <span className="text-base text-slate-800">416-910-8923</span>
+              <li className="flex items-center gap-2.5">
+                <Phone aria-hidden="true" className="size-4 shrink-0 text-[#7c2233]" />
+                <a href="tel:+14169108923" className="hover:text-[#7c2233] hover:underline">416-910-8923</a>
               </li>
-              <li className="flex items-center gap-3">
-                <Mail className="text-[#E01A2C] w-5 h-5 flex-shrink-0" />
-                <span>parveen@teamarora.com</span>
+              <li className="flex items-center gap-2.5">
+                <Mail aria-hidden="true" className="size-4 shrink-0 text-[#7c2233]" />
+                <a href="mailto:parveen@teamarora.com" className="hover:text-[#7c2233] hover:underline">parveen@teamarora.com</a>
               </li>
             </ul>
           </div>
         </div>
-
-        <div className="pt-8 border-t border-slate-200 text-xs text-slate-500 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p>&copy; {new Date().getFullYear()} Team Arora Realty. All rights reserved.</p>
-          <div className="flex gap-6">
-            <a href="#" className="hover:text-slate-900 transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-slate-900 transition-colors">Terms of Service</a>
-          </div>
-        </div>
+        <p className="mt-8 border-t border-[#e4dacf] pt-5 text-xs leading-5">&copy; {new Date().getFullYear()} Team Arora Realty.</p>
       </div>
     </footer>
   );

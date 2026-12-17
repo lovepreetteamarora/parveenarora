@@ -1,7 +1,6 @@
 'use client';
 import { motion } from 'motion/react';
 import { Instagram, Users, Eye, TrendingUp } from 'lucide-react';
-import { useState, useEffect } from 'react';
 import { HeroVideoDialog } from '@/components/ui/hero-video-dialog';
 
 const socialPosts = [
@@ -44,14 +43,8 @@ const socialPosts = [
 ];
 
 export default function SocialShowcase() {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
   return (
-    <section id="media" className="py-24 bg-slate-50 text-slate-900 overflow-hidden relative">
+    <section id="media" className="scroll-mt-24 py-24 bg-slate-50 text-slate-900 overflow-hidden relative">
       {/* Background Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#E01A2C]/5 blur-[120px] rounded-full pointer-events-none"></div>
 
@@ -107,38 +100,32 @@ export default function SocialShowcase() {
 
         {/* Video Embed Hub */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 md:gap-20">
-          {mounted ? (
-            socialPosts.map((post, i) => (
-              <motion.div
-                key={post.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="relative group flex flex-col items-center"
-              >
-                <HeroVideoDialog
-                  videoSrc={post.embedUrl}
-                  thumbnailSrc={post.thumbnail}
-                  thumbnailAlt={post.title}
-                  isVertical={true}
-                  animationStyle="from-center"
-                  className="w-full"
-                />
-                
-                {/* View Count Overlay (Floating) */}
-                <div className="mt-8 bg-white text-slate-950 px-8 py-2.5 rounded-2xl flex items-center gap-3 shadow-2xl transition-transform group-hover:scale-105 border border-slate-100">
-                  <div className="w-2 h-2 bg-[#E01A2C] rounded-full animate-pulse shadow-[0_0_8px_rgba(220,38,38,0.8)]"></div>
-                  <span className="text-[10px] font-bold tracking-[0.2em] uppercase">{post.views} VIEWS</span>
-                </div>
-                <h4 className="mt-6 text-slate-400 font-bold uppercase text-[9px] tracking-[0.2em]">{post.title}</h4>
-              </motion.div>
-            ))
-          ) : (
-            <div className="col-span-4 h-[400px] flex items-center justify-center">
-              <div className="w-12 h-12 border-4 border-[#E01A2C]/20 border-t-red-600 rounded-full animate-spin"></div>
-            </div>
-          )}
+          {socialPosts.map((post, i) => (
+            <motion.div
+              key={post.id}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1 }}
+              className="relative group flex flex-col items-center"
+            >
+              <HeroVideoDialog
+                videoSrc={post.embedUrl}
+                thumbnailSrc={post.thumbnail}
+                thumbnailAlt={post.title}
+                isVertical={true}
+                animationStyle="from-center"
+                className="w-full"
+              />
+
+              {/* View Count Overlay (Floating) */}
+              <div className="mt-8 bg-white text-slate-950 px-8 py-2.5 rounded-2xl flex items-center gap-3 shadow-2xl transition-transform group-hover:scale-105 border border-slate-100">
+                <div className="w-2 h-2 bg-[#E01A2C] rounded-full animate-pulse shadow-[0_0_8px_rgba(220,38,38,0.8)]"></div>
+                <span className="text-[10px] font-bold tracking-[0.2em] uppercase">{post.views} VIEWS</span>
+              </div>
+              <h4 className="mt-6 text-slate-400 font-bold uppercase text-[9px] tracking-[0.2em]">{post.title}</h4>
+            </motion.div>
+          ))}
         </div>
 
         {/* Footer Links */}

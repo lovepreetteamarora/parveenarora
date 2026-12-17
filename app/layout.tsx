@@ -167,11 +167,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     "logo": "https://parveenarora.ca/blacklogo.png",
     "telephone": "416-910-8923",
     "priceRange": "$$$",
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "5.0",
-      "reviewCount": "418"
-    },
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "268 Derry Rd W Unit 101",

@@ -1,126 +1,64 @@
 'use client';
-import { useState, useEffect } from 'react';
-import { Menu, X, Star, LogIn } from 'lucide-react';
-import Link from 'next/link';
+
+import { useState } from 'react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import Image from 'next/image';
-import { motion, AnimatePresence } from 'motion/react';
+import Link from 'next/link';
+
+const navLinks = [
+  { name: 'About', href: '#about' },
+  { name: 'Reviews', href: '#google-reviews' },
+  { name: 'Featured regions', href: '#neighborhoods' },
+  { name: 'Media', href: '#media' },
+];
 
 export default function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const navLinks = [
-    { name: 'Home', href: '#' },
-    { name: 'Why Sell With Parveen?', href: '#about' },
-    { name: 'Featured Regions', href: '#neighborhoods' },
-    { name: 'Media', href: '#media' },
-  ];
-
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? 'bg-white shadow-md' : 'bg-gradient-to-b from-white/95 to-transparent'
-      }`}
-    >
-      <div className={`flex justify-between items-stretch max-w-[1600px] mx-auto ${isScrolled ? 'h-20': 'h-24'} transition-all duration-300`}>
-        {/* Logo container */}
-        <div className="flex items-center px-4 sm:px-8">
-          <Link href="#" className="flex items-center">
-            <div className="relative w-40 h-10 md:w-56 md:h-14 transition-all duration-300">
-              <Image 
-                  src={'/blacklogo.png'} 
-                  alt="Team Arora Logo" 
-                  fill 
-                  sizes="(max-width: 768px) 160px, 224px"
-                  className="object-contain object-left"
-                  priority
-              />
-            </div>
-          </Link>
-        </div>
-
-        {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center space-x-6 xl:space-x-8 px-4">
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              href={link.href}
-              className={`text-xs xl:text-sm font-bold uppercase tracking-wide hover:text-[#E01A2C] transition-colors ${
-                isScrolled ? 'text-slate-800' : 'text-slate-900'
-              }`}
-            >
-              {link.name}
-            </Link>
+    <header className="sticky top-0 z-[60] border-b border-[#e4dacf] bg-[#fbf8f2] text-[#221a17]" onKeyDown={(event) => {
+      if (isMobileMenuOpen && event.key === 'Escape') {
+        setIsMobileMenuOpen(false);
+        document.getElementById('homepage-menu-toggle')?.focus();
+      }
+    }}>
+      <div className="mx-auto flex h-[4.25rem] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:h-20 lg:px-12">
+        <Link href="/" aria-label="Parveen Arora home" className="flex items-center" onClick={() => setIsMobileMenuOpen(false)}>
+          <Image src="/blacklogo.png" alt="" width={172} height={64} className="h-auto w-32 object-contain sm:w-40" />
+        </Link>
+        <nav aria-label="Main navigation" className="hidden items-center gap-7 lg:flex xl:gap-9">
+          {navLinks.map(({ name, href }) => (
+            <a key={href} href={href} className="py-2 text-sm font-bold transition-colors hover:text-[#7c2233]">{name}</a>
           ))}
         </nav>
-
-        {/* Right CTA Actions */}
-        <div className="hidden lg:flex items-center gap-6 px-6">
-          <Link href="#login" className={`text-xs font-bold uppercase tracking-widest hover:text-[#E01A2C] transition-colors flex items-center gap-2 ${isScrolled ? 'text-slate-600' : 'text-slate-800'}`}>
-            <LogIn size={14} /> Login
-          </Link>
-          <Link href="#evaluation" className={`px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest flex items-center gap-2 transition-all shadow-sm ${isScrolled ? 'bg-[#000000] text-white hover:bg-[#111111]' : 'bg-[#E01A2C] text-white hover:bg-[#BE1625]'}`}>
-            <Star size={14} /> VIP Access
-          </Link>
-        </div>
-
-        {/* Mobile Menu Toggle */}
+        <a href="#evaluation" className="hidden min-h-11 items-center gap-2 border border-[#7c2233] px-4 py-2 text-sm font-bold text-[#7c2233] transition-colors hover:bg-[#7c2233] hover:text-white lg:inline-flex">
+          Home evaluation <ArrowUpRight aria-hidden="true" size={16} />
+        </a>
         <button
-          className={`lg:hidden px-4 flex items-center ${isScrolled ? 'text-slate-900' : 'text-slate-900'}`}
+          type="button"
+          id="homepage-menu-toggle"
+          aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+          aria-controls="homepage-mobile-navigation"
+          aria-expanded={isMobileMenuOpen}
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          className="inline-flex size-11 items-center justify-center border border-[#d5c6b7] text-[#7c2233] lg:hidden"
         >
-          {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
+          {isMobileMenuOpen ? <X aria-hidden="true" size={23} /> : <Menu aria-hidden="true" size={23} />}
         </button>
       </div>
-
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-white border-t border-gray-100 overflow-hidden shadow-xl"
-          >
-            <div className="flex flex-col px-4 pt-2 pb-6 space-y-4">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-sm font-bold uppercase tracking-wide text-slate-800 py-3 border-b border-gray-100"
-                >
-                  {link.name}
-                </Link>
-              ))}
-              <div className="flex gap-4 mt-4">
-                <Link
-                  href="#evaluation"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex-1 px-5 py-4 w-full bg-[#000000] text-white text-center text-xs font-bold uppercase rounded-full flex items-center justify-center gap-2"
-                >
-                  <Star size={16} /> VIP
-                </Link>
-                <Link
-                  href="#login"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex-1 px-5 py-4 w-full bg-[#000000] text-white text-center text-xs font-bold uppercase rounded-full flex items-center justify-center gap-2"
-                >
-                  <LogIn size={16} /> Login
-                </Link>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <nav
+        id="homepage-mobile-navigation"
+        aria-label="Mobile navigation"
+        hidden={!isMobileMenuOpen}
+        className="absolute inset-x-0 top-full border-y border-[#e4dacf] bg-[#fbf8f2] px-5 pb-5 shadow-lg sm:px-8 lg:hidden"
+      >
+        {navLinks.map(({ name, href }) => (
+          <a key={href} href={href} onClick={() => setIsMobileMenuOpen(false)} className="block border-b border-[#e4dacf] py-3 text-sm font-bold hover:text-[#7c2233]">{name}</a>
+        ))}
+        <a href="#evaluation" onClick={() => setIsMobileMenuOpen(false)} className="mt-4 inline-flex min-h-11 items-center gap-2 bg-[#7c2233] px-4 py-2 text-sm font-bold text-white">
+          Home evaluation <ArrowUpRight aria-hidden="true" size={16} />
+        </a>
+      </nav>
     </header>
   );
 }

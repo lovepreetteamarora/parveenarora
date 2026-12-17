@@ -1,8 +1,10 @@
 'use client';
 import { useState } from 'react';
 import { motion } from 'motion/react';
-import { Send, Star, CheckCircle2, Loader2 } from 'lucide-react';
+import { Mail, Phone, Send, CheckCircle2, Loader2 } from 'lucide-react';
 import Image from 'next/image';
+
+const evaluationScript = process.env.NEXT_PUBLIC_GOOGLE_SHEETS_URL;
 
 export default function LeadCapture() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -11,6 +13,7 @@ export default function LeadCapture() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!evaluationScript || isSubmitting) return;
     setIsSubmitting(true);
     setError(null);
 
@@ -26,23 +29,12 @@ export default function LeadCapture() {
     };
 
     try {
-      // Note: Replace this URL with your actual Google Apps Script Web App URL
-      const SCRIPT_URL = process.env.NEXT_PUBLIC_GOOGLE_SHEETS_URL || '';
-      
-      if (!SCRIPT_URL) {
-        // Fallback for demo purposes if URL isn't set yet
-        await new Promise(resolve => setTimeout(resolve, 1500));
-        console.log('Form data:', data);
-        setIsSubmitted(true);
-        return;
-      }
-
       const formDataParams = new URLSearchParams();
       Object.entries(data).forEach(([key, value]) => {
         formDataParams.append(key, value as string);
       });
 
-      await fetch(SCRIPT_URL, {
+      await fetch(evaluationScript, {
         method: 'POST',
         mode: 'no-cors',
         headers: {
@@ -61,35 +53,32 @@ export default function LeadCapture() {
   };
 
   return (
-    <section id="evaluation" className="py-24 bg-gradient-to-br from-[#000000] to-[#111111] relative overflow-hidden z-10">
-      {/* Background motif layer */}
-      <div className="absolute inset-0 opacity-[0.05]" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")' }}></div>
-
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col lg:flex-row items-center gap-12">
+    <section id="evaluation" className="scroll-mt-24 bg-[#311b20] py-14 sm:py-20 relative overflow-hidden z-10">
+      <div className="mx-auto flex max-w-7xl flex-col items-center gap-8 px-5 sm:px-8 lg:flex-row lg:gap-12 lg:px-12">
         {/* Left column graphic */}
-        <motion.div 
+        <motion.div
            initial={{ opacity: 0, x: -30 }}
            whileInView={{ opacity: 1, x: 0 }}
            viewport={{ once: true }}
-           className="w-full lg:w-1/3 flex justify-center lg:justify-end drop-shadow-2xl"
+           className="flex w-full max-w-xs justify-center lg:w-1/3 lg:max-w-none"
         >
-           <div className="relative w-72 h-72 md:w-80 md:h-80">
-              <Image 
+           <div className="relative aspect-square w-full max-w-[26rem] overflow-hidden border border-[#d5c6b7] bg-[#e9dbcb]">
+              <Image
                 src="/parveen-hero.webp"
                 alt="Parveen Arora — home evaluation"
                 fill
                 sizes="(max-width: 768px) 288px, (max-width: 1024px) 320px, 400px"
-                className="object-contain"
+                className="object-contain object-bottom pt-3"
                 referrerPolicy="no-referrer"
               />
            </div>
         </motion.div>
 
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, x: 30 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          className="w-full lg:w-2/3 bg-white p-8 md:p-12 rounded-lg shadow-2xl relative border-t-8 border-[#E01A2C]"
+          className="w-full border-t-4 border-[#7c2233] bg-[#fffdf9] p-5 sm:p-8 lg:w-2/3 lg:p-11"
         >
           {isSubmitted ? (
             <div className="text-center py-12">
@@ -104,76 +93,83 @@ export default function LeadCapture() {
               <p className="text-slate-600 text-lg mb-8">
                 Thank you for reaching out. Parveen Arora&apos;s team will analyze your property and contact you shortly.
               </p>
-              <button 
+              <button
                 onClick={() => setIsSubmitted(false)}
-                className="text-[#E01A2C] font-bold uppercase tracking-widest text-xs hover:underline"
+                className="text-[#7c2233] font-bold uppercase tracking-widest text-xs hover:underline"
               >
                 Send another request
               </button>
             </div>
           ) : (
             <>
-              <div className="absolute -top-6 left-1/2 -translate-x-1/2 bg-[#E01A2C] text-white px-6 py-2 rounded-full font-bold uppercase tracking-widest text-xs shadow-md flex items-center gap-2 whitespace-nowrap">
-                 <Star className="w-4 h-4 fill-current"/> VIP Access
-              </div>
-
-              <div className="text-center mt-4 mb-10">
-                <h2 className="text-3xl md:text-4xl font-serif text-slate-900 mb-4">Discover Your Home&apos;s <span className="font-bold text-[#000000]">True Value</span></h2>
-                <p className="text-slate-600 text-lg">
-                  Get a comprehensive, no-obligation Free Home Evaluation from the #1 Team.
+              <div className="mb-7">
+                <h2 className="font-serif text-4xl leading-tight tracking-tight text-[#221a17] sm:text-5xl">Find out what your home is worth</h2>
+                <p className="mt-3 text-sm leading-7 text-[#51433b]">
+                  Request a free, no-obligation home evaluation from Parveen Arora’s team.
                 </p>
               </div>
 
-              <form onSubmit={handleSubmit} className="space-y-8">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                  <div>
-                    <label className="block text-[10px] uppercase tracking-[0.2em] font-bold text-slate-400 mb-1.5 ml-1">First Name *</label>
-                    <input name="firstName" type="text" className="w-full bg-slate-50 border-gray-200 border px-4 py-3 text-slate-900 rounded-sm focus:ring-2 focus:ring-[#000000] focus:border-[#000000] outline-none transition-all" placeholder="John" required />
+              {evaluationScript ? (
+                <form onSubmit={handleSubmit} className="space-y-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <label htmlFor="evaluation-firstName" className="block mb-1.5 text-xs font-bold text-[#51433b]">First Name *</label>
+                      <input id="evaluation-firstName" name="firstName" type="text" className="w-full border border-[#d5c6b7] bg-[#f8f4ed] px-3 py-3 text-[#221a17] outline-none focus:border-[#7c2233] focus:ring-1 focus:ring-[#7c2233]" placeholder="John" required />
+                    </div>
+                    <div>
+                      <label htmlFor="evaluation-lastName" className="block mb-1.5 text-xs font-bold text-[#51433b]">Last Name *</label>
+                      <input id="evaluation-lastName" name="lastName" type="text" className="w-full border border-[#d5c6b7] bg-[#f8f4ed] px-3 py-3 text-[#221a17] outline-none focus:border-[#7c2233] focus:ring-1 focus:ring-[#7c2233]" placeholder="Doe" required />
+                    </div>
                   </div>
-                  <div>
-                    <label className="block text-[10px] uppercase tracking-[0.2em] font-bold text-slate-400 mb-1.5 ml-1">Last Name *</label>
-                    <input name="lastName" type="text" className="w-full bg-slate-50 border-gray-200 border px-4 py-3 text-slate-900 rounded-sm focus:ring-2 focus:ring-[#000000] focus:border-[#000000] outline-none transition-all" placeholder="Doe" required />
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <label htmlFor="evaluation-email" className="block mb-1.5 text-xs font-bold text-[#51433b]">Email Address *</label>
+                      <input id="evaluation-email" name="email" type="email" className="w-full border border-[#d5c6b7] bg-[#f8f4ed] px-3 py-3 text-[#221a17] outline-none focus:border-[#7c2233] focus:ring-1 focus:ring-[#7c2233]" placeholder="john@example.com" required />
+                    </div>
+                    <div>
+                      <label htmlFor="evaluation-phone" className="block mb-1.5 text-xs font-bold text-[#51433b]">Phone Number *</label>
+                      <input id="evaluation-phone" name="phone" type="tel" className="w-full border border-[#d5c6b7] bg-[#f8f4ed] px-3 py-3 text-[#221a17] outline-none focus:border-[#7c2233] focus:ring-1 focus:ring-[#7c2233]" placeholder="(555) 123-4567" required />
+                    </div>
                   </div>
-                </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.2em] font-bold text-slate-400 mb-1.5 ml-1">Email Address *</label>
-                    <input name="email" type="email" className="w-full bg-slate-50 border-gray-200 border px-4 py-3 text-slate-900 rounded-sm focus:ring-2 focus:ring-[#000000] focus:border-[#000000] outline-none transition-all" placeholder="john@example.com" required />
+                    <label htmlFor="evaluation-address" className="block mb-1.5 text-xs font-bold text-[#51433b]">Property Address *</label>
+                    <input id="evaluation-address" name="address" type="text" className="w-full border border-[#d5c6b7] bg-[#f8f4ed] px-3 py-3 text-[#221a17] outline-none focus:border-[#7c2233] focus:ring-1 focus:ring-[#7c2233]" placeholder="123 Main St, Brampton, ON" required />
                   </div>
-                  <div>
-                    <label className="block text-[10px] uppercase tracking-[0.2em] font-bold text-slate-400 mb-1.5 ml-1">Phone Number *</label>
-                    <input name="phone" type="tel" className="w-full bg-slate-50 border-gray-200 border px-4 py-3 text-slate-900 rounded-sm focus:ring-2 focus:ring-[#000000] focus:border-[#000000] outline-none transition-all" placeholder="(555) 123-4567" required />
+
+                  {error && (
+                    <p className="text-red-500 text-sm font-bold text-center bg-red-50 py-2 rounded-sm border border-red-100">{error}</p>
+                  )}
+
+                  <div className="pt-4">
+                    <button
+                      disabled={isSubmitting}
+                      type="submit"
+                      className="w-full bg-[#7c2233] hover:bg-[#5f1827] disabled:bg-slate-400 text-white font-bold uppercase tracking-widest text-sm py-4 rounded-sm transition-colors flex items-center justify-center gap-2 shadow-lg group"
+                    >
+                      {isSubmitting ? (
+                        <>Processing <Loader2 className="w-4 h-4 animate-spin" /></>
+                      ) : (
+                        <>Request evaluation <Send className="w-4 h-4 ml-2 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" /></>
+                      )}
+                    </button>
                   </div>
-                </div>
 
-                <div>
-                  <label className="block text-[10px] uppercase tracking-[0.2em] font-bold text-slate-400 mb-1.5 ml-1">Property Address *</label>
-                  <input name="address" type="text" className="w-full bg-slate-50 border-gray-200 border px-4 py-3 text-slate-900 rounded-sm focus:ring-2 focus:ring-[#000000] focus:border-[#000000] outline-none transition-all" placeholder="123 Main St, Brampton, ON" required />
+                  <p className="mt-4 text-xs leading-6 text-[#63544e]">
+                    By submitting this form, you agree to be contacted by RE/MAX Real Estate Centre Team Arora Realty via call, email, or text.
+                  </p>
+                </form>
+              ) : (
+                <div className="flex flex-wrap gap-x-5 gap-y-2">
+                  <a href="tel:+14169108923" className="inline-flex min-h-11 items-center gap-2 bg-[#7c2233] px-4 py-2 text-sm font-bold text-white hover:bg-[#5f1827]">
+                    <Phone aria-hidden="true" size={16} /> Call 416-910-8923
+                  </a>
+                  <a href="mailto:parveen@teamarora.com?subject=Home%20evaluation" className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[#7c2233] hover:underline">
+                    <Mail aria-hidden="true" size={16} /> Email Parveen
+                  </a>
                 </div>
-
-                {error && (
-                  <p className="text-red-500 text-sm font-bold text-center bg-red-50 py-2 rounded-sm border border-red-100">{error}</p>
-                )}
-
-                <div className="pt-4">
-                  <button 
-                    disabled={isSubmitting}
-                    type="submit" 
-                    className="w-full bg-[#E01A2C] hover:bg-[#BE1625] disabled:bg-slate-400 text-white font-bold uppercase tracking-widest text-sm py-4 rounded-sm transition-colors flex items-center justify-center gap-2 shadow-lg group"
-                  >
-                    {isSubmitting ? (
-                      <>Processing <Loader2 className="w-4 h-4 animate-spin" /></>
-                    ) : (
-                      <>Request Evaluation <Send className="w-4 h-4 ml-2 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" /></>
-                    )}
-                  </button>
-                </div>
-                
-                <p className="text-[10px] uppercase tracking-wider text-center text-slate-400 mt-4 leading-relaxed font-semibold">
-                  By submitting this form, you agree to be contacted by RE/MAX Real Estate Centre Team Arora Realty via call, email, or text.
-                </p>
-              </form>
+              )}
             </>
           )}
         </motion.div>

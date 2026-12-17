@@ -41,7 +41,7 @@ const regions = [
 
 export default function Neighborhoods() {
   return (
-    <section id="neighborhoods" className="py-24 bg-gray-50 border-t border-gray-200">
+    <section id="neighborhoods" className="scroll-mt-24 py-24 bg-gray-50 border-t border-gray-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <div className="flex items-center justify-center gap-2 mb-4">
